@@ -87,6 +87,25 @@ const jsDotProvider = {
 };
 
 /**
+ * Provides store instance method completions after patterns like:
+ *   store.         (variable named store)
+ *   getStore().    (inline getStore call)
+ */
+const jsStoreInstanceProvider = {
+  provideCompletionItems(document, position) {
+    if (!vscode.workspace.getConfiguration('zquery').get('enable', true)) return;
+
+    const linePrefix = document.lineAt(position).text.substring(0, position.character);
+
+    if (/(?:store|getStore\s*\(\s*[^)]*\s*\))\.\s*$/.test(linePrefix)) {
+      return docs.storeInstanceMethods.map((e, i) => toCompletion(e, String(i).padStart(2, '0')));
+    }
+
+    return undefined;
+  },
+};
+
+/**
  * Provides ZQueryCollection method completions after patterns like:
  *   $('…').             (since $() returns ZQueryCollection)
  *   $.all('…').
@@ -228,6 +247,7 @@ function isInsideTag(prefix) {
 function registerCompletionProviders(context) {
   context.subscriptions.push(
     vscode.languages.registerCompletionItemProvider(JS_SELECTOR, jsDotProvider, '.'),
+    vscode.languages.registerCompletionItemProvider(JS_SELECTOR, jsStoreInstanceProvider, '.'),
     vscode.languages.registerCompletionItemProvider(JS_SELECTOR, jsCollectionProvider, '.'),
     vscode.languages.registerCompletionItemProvider(JS_SELECTOR, jsComponentKeyProvider),
     vscode.languages.registerCompletionItemProvider(HTML_SELECTOR, htmlDirectiveProvider, '@', '-', ':'),
