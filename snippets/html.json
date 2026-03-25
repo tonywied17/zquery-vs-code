@@ -258,6 +258,20 @@
     ],
     "description": "zQuery z-link with z-to-top modifier — scrolls to top after navigation. Accepts 'instant' (default) or 'smooth'."
   },
+  "z-active-route (Active Link Class)": {
+    "prefix": "z-active-route",
+    "body": [
+      "<a z-link=\"${1:/path}\" z-active-route=\"${2:active}\">${3:Link Text}</a>"
+    ],
+    "description": "zQuery z-link with z-active-route — adds a CSS class when the current route matches."
+  },
+  "z-outlet (Router Outlet)": {
+    "prefix": "z-outlet",
+    "body": [
+      "<z-outlet></z-outlet>"
+    ],
+    "description": "Declarative router mount point — the router auto-detects and renders the active component here."
+  },
 
   "_comment_events": "──── @ Event Bindings ────",
 

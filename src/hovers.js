@@ -39,6 +39,11 @@ for (const entry of docs.componentKeys) {
   componentKeyMap.set(entry.name, entry);
 }
 
+const storeInstanceMap = new Map();
+for (const entry of docs.storeInstanceMethods) {
+  storeInstanceMap.set(entry.name, entry);
+}
+
 const directiveMap = new Map();
 for (const entry of [...docs.zDirectives, ...docs.eventDirectives]) {
   directiveMap.set(entry.name, entry);
@@ -132,9 +137,17 @@ const jsHoverProvider = {
       return buildHover(dollarMap.get(dollarMatch[1]), '$');
     }
 
-    // ZQueryCollection methods — hover on .method() after $() or $.all(…) chains
+    // Store instance methods — hover on store.batch(), store.checkpoint(), etc.
     const lineText = document.lineAt(position.line).text;
     const beforeCursor = lineText.substring(0, position.character);
+    const storeMethodMatch = word.match(/\.?(\w+)$/);
+    if (storeMethodMatch && storeInstanceMap.has(storeMethodMatch[1])) {
+      if (/(?:store|getStore\s*\(\s*[^)]*\s*\))\s*\.\s*\w*$/.test(beforeCursor)) {
+        return buildHover(storeInstanceMap.get(storeMethodMatch[1]), 'StoreInstance');
+      }
+    }
+
+    // ZQueryCollection methods — hover on .method() after $() or $.all(…) chains
     const collMatch = word.match(/\.?(\w+)$/);
     if (collMatch && collectionMap.has(collMatch[1])) {
       // Check if this looks like a collection chain: $() / $.all(…) / $.create(…) / $.classes(…) / .method().method

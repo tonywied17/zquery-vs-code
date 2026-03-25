@@ -1,6 +1,6 @@
 # zQuery for VS Code
 
-Full developer tooling for the [zQuery (zero-query)](https://github.com/tonywied17/zero-query) frontend library — autocomplete, hover documentation, go-to-definition, HTML directive support, syntax highlighting, and **224 code snippets**.
+Full developer tooling for the [zQuery (zero-query)](https://github.com/tonywied17/zero-query) frontend library — autocomplete, hover documentation, go-to-definition, HTML directive support, syntax highlighting, and **231 code snippets**.
 
 ---
 
@@ -24,6 +24,7 @@ Hover over any `$` method call or HTML directive to see rich inline documentatio
 - **Structural directives** — `z-if`, `z-else-if`, `z-else`, `z-for`, `z-show`, `z-cloak`, `z-pre`, `z-skip`
 - **Data binding directives** — `z-bind` / `:attr`, `z-class`, `z-style`, `z-text`, `z-html`, `z-model`, `z-ref`
 - **z-model modifiers** — `z-lazy`, `z-trim`, `z-number`, `z-debounce`, `z-uppercase`, `z-lowercase`
+- **Router directives** — `z-link`, `z-link-params`, `z-to-top`, `z-active-route`
 - **Event directives** — `@click`, `z-on:click`, `@submit.prevent`, and all event modifiers (`.prevent`, `.stop`, `.once`, `.self`, `.capture`, `.passive`, `.debounce.{ms}`, `.throttle.{ms}`)
 - Works across **JavaScript**, **TypeScript**, and **HTML** files
 
@@ -47,7 +48,7 @@ Injects TextMate grammar into HTML files for:
 
 ### Code Snippets
 
-**224 snippets** covering the entire zQuery API — type `zq-` to browse them all.
+**231 snippets** covering the entire zQuery API — type `zq-` to browse them all.
 
 ---
 
@@ -159,6 +160,8 @@ Injects TextMate grammar into HTML files for:
 | `zq-signal-sub` | Subscribe to a signal's changes |
 | `zq-computed` | Create a computed (derived) signal |
 | `zq-effect` | Create a reactive effect |
+| `zq-batch` | Batch signal writes — effects fire once after the block |
+| `zq-untracked` | Read signals without subscribing to them |
 | `zq-reactive` | Create a deep reactive proxy |
 
 ### Components
@@ -207,6 +210,9 @@ Injects TextMate grammar into HTML files for:
 | `zq-dispatch` | Dispatch a store action |
 | `zq-snapshot` | Deep clone of current store state |
 | `zq-store-use` | Add store middleware |
+| `zq-store-batch` | Batch store mutations — subscribers notify once |
+| `zq-store-checkpoint` | Save store state snapshot for undo/redo |
+| `zq-store-undo` | Store undo/redo with guard checks |
 
 ### HTTP Client
 
@@ -344,6 +350,7 @@ Injects TextMate grammar into HTML files for:
 | `z-link` | SPA navigation link |
 | `z-link-params` | SPA link with dynamic `:param` interpolation |
 | `z-to-top` | Scroll to top on navigation — accepts `"instant"` (default) or `"smooth"` |
+| `z-active-route` | Active route class — adds CSS class when current route matches |
 | `z-on` | Event binding (`z-on:event` form) |
 | `z-on-mod` | Event binding with modifier |
 
