@@ -33,6 +33,7 @@ describe('docs data integrity', () => {
   checkEntries(docs.storageMethods, 'storageMethods');
   checkEntries(docs.busMethods, 'busMethods');
   checkEntries(docs.collectionMethods, 'collectionMethods');
+  checkEntries(docs.storeInstanceMethods, 'storeInstanceMethods');
   checkEntries(docs.componentKeys, 'componentKeys');
   checkEntries(docs.zDirectives, 'zDirectives');
   checkEntries(docs.eventDirectives, 'eventDirectives');

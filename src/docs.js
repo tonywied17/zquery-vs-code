@@ -191,6 +191,25 @@ const dollarMethods = [
       '```js\nconst x = $.signal(1);\nconst dispose = $.effect(() => {\n  console.log(x.value);\n});\ndispose(); // stop tracking\n```',
     insertText: 'effect(() => {\n\t$1\n})',
   },
+  {
+    name: 'batch',
+    kind: 'Function',
+    detail: '(fn) → void',
+    documentation:
+      'Batch multiple signal writes — effects and computed signals are deferred until the batch completes. ' +
+      'Batches can be nested; only the outermost batch flushes notifications.\n\n' +
+      '```js\nconst a = $.signal(1);\nconst b = $.signal(2);\n$.batch(() => {\n  a.value = 10;\n  b.value = 20;\n  // effects fire once after this block\n});\n```',
+    insertText: 'batch(() => {\n\t$1\n})',
+  },
+  {
+    name: 'untracked',
+    kind: 'Function',
+    detail: '(fn) → T',
+    documentation:
+      'Read signals inside `fn` without subscribing to them. Useful inside effects when you need a value without creating a dependency.\n\n' +
+      '```js\n$.effect(() => {\n  const count = a.value; // tracked\n  const skip = $.untracked(() => b.value); // NOT tracked\n});\n```',
+    insertText: 'untracked(() => {\n\treturn $1;\n})',
+  },
 
   // -- Components ----------------------------------------------------------
   {
@@ -259,8 +278,8 @@ const dollarMethods = [
     detail: '(config) → RouterInstance',
     documentation:
       'Create and activate a client-side SPA router.\n\n' +
-      "```js\n$.router({\n  el: '#app',\n  routes: [\n    { path: '/', component: 'home-page' },\n    { path: '/user/:id', component: 'user-page' },\n  ],\n  fallback: 'not-found',\n});\n```",
-    insertText: "router({\n\tel: '${1:#app}',\n\troutes: [\n\t\t{ path: '${2:/}', component: '${3:home-page}' },\n\t],\n\tfallback: '${4:not-found}',\n})",
+      "```js\n$.router({\n  routes: [\n    { path: '/', component: 'home-page' },\n    { path: '/user/:id', component: 'user-page' },\n  ],\n  fallback: 'not-found',\n});\n```\n\nAuto-detects `<z-outlet>` in the DOM. Use `el:` to override.",
+    insertText: "router({\n\troutes: [\n\t\t{ path: '${1:/}', component: '${2:home-page}' },\n\t],\n\tfallback: '${3:not-found}',\n})",
   },
   {
     name: 'getRouter',
@@ -485,14 +504,14 @@ const dollarMethods = [
     name: 'deepClone',
     kind: 'Function',
     detail: '(obj) → T',
-    documentation: 'Deep clone using `structuredClone` (JSON fallback).\n\n```js\nconst clone = $.deepClone({ nested: { a: 1 } });\n```',
+    documentation: 'Deep clone using `structuredClone` with an enhanced fallback that handles Date, RegExp, Map, Set, ArrayBuffer, TypedArrays, and circular references.\n\n```js\nconst clone = $.deepClone({ nested: { a: 1 } });\nconst cloned = $.deepClone(new Map([[\'key\', new Set([1, 2])]]))\n```',
     insertText: 'deepClone(${1})',
   },
   {
     name: 'deepMerge',
     kind: 'Function',
     detail: '(target, ...sources) → merged',
-    documentation: 'Recursively merge objects. Arrays are replaced, not merged.\n\n```js\nconst config = $.deepMerge({}, defaults, userConfig);\n```',
+    documentation: 'Recursively merge objects. Arrays are replaced, not merged. Blocks `__proto__`, `constructor`, and `prototype` keys for prototype pollution prevention.\n\n```js\nconst config = $.deepMerge({}, defaults, userConfig);\n```',
     insertText: 'deepMerge({}, ${1})',
   },
   {
@@ -555,7 +574,7 @@ const dollarMethods = [
     name: 'version',
     kind: 'Property',
     detail: 'string',
-    documentation: "Library version string (e.g. `'0.9.7'`).",
+    documentation: "Library version string (e.g. `'1.0.1'`).",
     insertText: 'version',
   },
   {
@@ -771,7 +790,7 @@ const dollarMethods = [
     kind: 'Function',
     detail: '(obj, path, value) → T',
     documentation:
-      'Set a deeply nested value by dot-path string. Creates intermediate objects as needed.\n\n' +
+      'Set a deeply nested value by dot-path string. Creates intermediate objects as needed. Blocks `__proto__`, `constructor`, and `prototype` keys for security.\n\n' +
       "```js\n$.setPath(cfg, 'server.db.host', 'localhost');\n```",
     insertText: "setPath(${1:obj}, '${2:path}', ${3:value})",
   },
@@ -1399,6 +1418,17 @@ const zDirectives = [
       '```html\n<!-- Chart.js manages this canvas -->\n<canvas z-skip></canvas>\n\n<!-- Third-party widget -->\n<div z-skip id="twitter-feed"></div>\n```',
     insertText: 'z-skip',
   },
+  {
+    name: 'z-active-route',
+    detail: 'Active Route Class',
+    documentation:
+      'Automatically adds a CSS class to the element when the current route matches its `z-link` path. ' +
+      'Default class is `active`. Provide a custom class name as the attribute value.\n\n' +
+      '```html\n<!-- Adds "active" class when on / -->\n<a z-link="/" z-active-route>Home</a>\n\n<!-- Custom class name -->\n<a z-link="/settings" z-active-route="current">Settings</a>\n```\n\n' +
+      'Matching uses `startsWith` — so `/docs` also matches `/docs/router`. ' +
+      'The root path `/` uses exact matching to avoid always being active.',
+    insertText: 'z-active-route="${1:active}"',
+  },
 ];
 
 
@@ -1616,12 +1646,70 @@ const componentKeys = [
 ];
 
 
+// ---------------------------------------------------------------------------
+// Store Instance Methods — methods on the object returned by $.store() / $.getStore()
+// ---------------------------------------------------------------------------
+
+const storeInstanceMethods = [
+  {
+    name: 'batch',
+    kind: 'Function',
+    detail: '(fn) → void',
+    documentation:
+      'Group multiple store state mutations into a single batch. Subscribers are notified once after the batch completes, not after each individual change.\n\n' +
+      '```js\nconst store = $.getStore();\nstore.batch(() => {\n  store.state.loading = true;\n  store.state.items = [];\n  store.state.error = null;\n  // subscribers fire once here\n});\n```',
+    insertText: 'batch(() => {\n\t$1\n})',
+  },
+  {
+    name: 'checkpoint',
+    kind: 'Function',
+    detail: '() → void',
+    documentation:
+      'Save a snapshot of the current store state for undo/redo. The snapshot is pushed onto the undo stack (max depth configured via `maxUndo`, default 50).\n\n' +
+      '```js\nconst store = $.getStore();\nstore.checkpoint();\nstore.state.count = 42;\nstore.undo(); // restores previous state\n```',
+    insertText: 'checkpoint()',
+  },
+  {
+    name: 'undo',
+    kind: 'Function',
+    detail: '() → boolean',
+    documentation:
+      'Revert the store state to the most recent checkpoint. Moves the current state onto the redo stack. Returns `true` if the undo was applied, `false` if the undo stack is empty.\n\n' +
+      '```js\nif (store.canUndo) store.undo();\n```',
+    insertText: 'undo()',
+  },
+  {
+    name: 'redo',
+    kind: 'Function',
+    detail: '() → boolean',
+    documentation:
+      'Re-apply the last undone state. Returns `true` if the redo was applied, `false` if the redo stack is empty.\n\n' +
+      '```js\nif (store.canRedo) store.redo();\n```',
+    insertText: 'redo()',
+  },
+  {
+    name: 'canUndo',
+    kind: 'Property',
+    detail: 'boolean (read-only)',
+    documentation: 'Whether there are checkpoints on the undo stack.\n\n```js\nconst undoBtn = store.canUndo; // true/false\n```',
+    insertText: 'canUndo',
+  },
+  {
+    name: 'canRedo',
+    kind: 'Property',
+    detail: 'boolean (read-only)',
+    documentation: 'Whether there are entries on the redo stack.\n\n```js\nconst redoBtn = store.canRedo; // true/false\n```',
+    insertText: 'canRedo',
+  },
+];
+
 module.exports = {
   dollarMethods,
   httpMethods,
   storageMethods,
   busMethods,
   collectionMethods,
+  storeInstanceMethods,
   zDirectives,
   eventDirectives,
   componentKeys,

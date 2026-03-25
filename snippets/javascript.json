@@ -230,6 +230,22 @@
     ],
     "description": "Create a reactive effect with auto-tracking."
   },
+  "zQuery Batch": {
+    "prefix": "zq-batch",
+    "body": [
+      "$.batch(() => {",
+      "\t${1:// signal writes are deferred}",
+      "});"
+    ],
+    "description": "Batch multiple signal writes — effects fire once after the block."
+  },
+  "zQuery Untracked": {
+    "prefix": "zq-untracked",
+    "body": [
+      "const ${1:val} = $.untracked(() => ${2:signal}.value);"
+    ],
+    "description": "Read signals without subscribing to them."
+  },
   "zQuery Reactive": {
     "prefix": "zq-reactive",
     "body": [
@@ -384,31 +400,29 @@
     "prefix": "zq-router",
     "body": [
       "const router = $.router({",
-      "\tel: '${1:#app}',",
       "\troutes: [",
-      "\t\t{ path: '/', component: '${2:home-page}' },",
-      "\t\t{ path: '/${3:about}', component: '${4:about-page}' },",
-      "\t\t${5}",
+      "\t\t{ path: '/', component: '${1:home-page}' },",
+      "\t\t{ path: '/${2:about}', component: '${3:about-page}' },",
+      "\t\t${4}",
       "\t],",
-      "\tfallback: '${6:not-found}',",
+      "\tfallback: '${5:not-found}',",
       "});"
     ],
-    "description": "zQuery SPA router setup with routes and fallback."
+    "description": "zQuery SPA router setup with routes and fallback. Auto-detects <z-outlet> in the DOM."
   },
   "zQuery Router (Hash Mode)": {
     "prefix": "zq-router-hash",
     "body": [
       "const router = $.router({",
-      "\tel: '${1:#app}',",
       "\tmode: 'hash',",
       "\troutes: [",
-      "\t\t{ path: '/', component: '${2:home-page}' },",
-      "\t\t${3}",
+      "\t\t{ path: '/', component: '${1:home-page}' },",
+      "\t\t${2}",
       "\t],",
-      "\tfallback: '${4:not-found}',",
+      "\tfallback: '${3:not-found}',",
       "});"
     ],
-    "description": "zQuery SPA router in hash mode (#/path)."
+    "description": "zQuery SPA router in hash mode (#/path). Auto-detects <z-outlet> in the DOM."
   },
   "zQuery Route (Lazy)": {
     "prefix": "zq-route-lazy",
@@ -557,6 +571,31 @@
       "});"
     ],
     "description": "Add store middleware."
+  },
+  "zQuery Store Batch": {
+    "prefix": "zq-store-batch",
+    "body": [
+      "${1:store}.batch(() => {",
+      "\t${1}.state.${2:loading} = ${3:true};",
+      "\t${1}.state.${4:error} = ${5:null};",
+      "});"
+    ],
+    "description": "Batch multiple store mutations — subscribers notify once."
+  },
+  "zQuery Store Checkpoint": {
+    "prefix": "zq-store-checkpoint",
+    "body": [
+      "${1:store}.checkpoint();"
+    ],
+    "description": "Save a store state snapshot for undo/redo."
+  },
+  "zQuery Store Undo Redo": {
+    "prefix": "zq-store-undo",
+    "body": [
+      "if (${1:store}.canUndo) ${1}.undo();",
+      "if (${1}.canRedo) ${1}.redo();"
+    ],
+    "description": "Store undo/redo with guard checks."
   },
 
   "_comment_http": "──── HTTP Client ────",
