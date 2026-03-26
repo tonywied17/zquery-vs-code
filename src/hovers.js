@@ -49,6 +49,16 @@ for (const entry of [...docs.zDirectives, ...docs.eventDirectives]) {
   directiveMap.set(entry.name, entry);
 }
 
+const ssrExportMap = new Map();
+for (const entry of docs.ssrExports) {
+  ssrExportMap.set(entry.name, entry);
+}
+
+const ssrAppMap = new Map();
+for (const entry of docs.ssrAppMethods) {
+  ssrAppMap.set(entry.name, entry);
+}
+
 
 // -- Helpers ----------------------------------------------------------------
 
@@ -137,7 +147,7 @@ const jsHoverProvider = {
       return buildHover(dollarMap.get(dollarMatch[1]), '$');
     }
 
-    // Store instance methods — hover on store.batch(), store.checkpoint(), etc.
+    // Store instance methods  hover on store.batch(), store.checkpoint(), etc.
     const lineText = document.lineAt(position.line).text;
     const beforeCursor = lineText.substring(0, position.character);
     const storeMethodMatch = word.match(/\.?(\w+)$/);
@@ -147,7 +157,21 @@ const jsHoverProvider = {
       }
     }
 
-    // ZQueryCollection methods — hover on .method() after $() or $.all(…) chains
+    // SSRApp instance methods  hover on app.renderShell(), ssrApp.component(), etc.
+    const ssrAppMatch = word.match(/\.?(\w+)$/);
+    if (ssrAppMatch && ssrAppMap.has(ssrAppMatch[1])) {
+      if (/(?:ssrApp|createSSRApp\s*\(\s*\))\s*\.\s*\w*$/.test(beforeCursor)) {
+        return buildHover(ssrAppMap.get(ssrAppMatch[1]), 'SSRApp');
+      }
+    }
+
+    // SSR module exports  hover on createSSRApp, renderToString, escapeHtml, matchRoute
+    const bareWord = word.match(/^(\w+)$/);
+    if (bareWord && ssrExportMap.has(bareWord[1])) {
+      return buildHover(ssrExportMap.get(bareWord[1]), 'zero-query/ssr');
+    }
+
+    // ZQueryCollection methods  hover on .method() after $() or $.all(…) chains
     const collMatch = word.match(/\.?(\w+)$/);
     if (collMatch && collectionMap.has(collMatch[1])) {
       // Check if this looks like a collection chain: $() / $.all(…) / $.create(…) / $.classes(…) / .method().method
@@ -206,10 +230,24 @@ const htmlHoverProvider = {
           if (m === 'self') return '`.self` — only fires if target is the element itself';
           if (m === 'capture') return '`.capture` — listens during capture phase';
           if (m === 'passive') return '`.passive` — registered with `{ passive: true }`';
+          if (m === 'outside') return '`.outside` — fires when click occurs outside the element';
           if (m === 'debounce') return '`.debounce` — debounce handler (next value is ms)';
           if (m === 'throttle') return '`.throttle` — throttle handler (next value is ms)';
+          if (m === 'ctrl') return '`.ctrl` — requires Ctrl key held';
+          if (m === 'shift') return '`.shift` — requires Shift key held';
+          if (m === 'alt') return '`.alt` — requires Alt key held';
+          if (m === 'meta') return '`.meta` — requires Meta (⌘/⊞) key held';
+          if (m === 'enter') return '`.enter` — filters to Enter key';
+          if (m === 'escape') return '`.escape` — filters to Escape key';
+          if (m === 'tab') return '`.tab` — filters to Tab key';
+          if (m === 'space') return '`.space` — filters to Space key';
+          if (m === 'delete') return '`.delete` — filters to Delete/Backspace key';
+          if (m === 'up') return '`.up` — filters to ArrowUp key';
+          if (m === 'down') return '`.down` — filters to ArrowDown key';
+          if (m === 'left') return '`.left` — filters to ArrowLeft key';
+          if (m === 'right') return '`.right` — filters to ArrowRight key';
           if (/^\d+$/.test(m)) return `\`${m}ms\` delay`;
-          return `\`.${m}\``;
+          return `\`.${m}\` — key filter (matches \`KeyboardEvent.key\`)`;
         }).join('\n');
         const augmented = {
           ...entry,

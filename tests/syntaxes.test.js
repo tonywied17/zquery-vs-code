@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Tests for syntaxes — TextMate grammar validation
+// Tests for syntaxes  TextMate grammar validation
 // ---------------------------------------------------------------------------
 
 const fs = require('fs');
@@ -13,7 +13,7 @@ const grammar = JSON.parse(fs.readFileSync(grammarPath, 'utf-8'));
 // Structure validation
 // ---------------------------------------------------------------------------
 
-describe('grammar — top-level structure', () => {
+describe('grammar  top-level structure', () => {
   it('has a scopeName', () => {
     expect(grammar.scopeName).toBe('zquery.html.interpolation');
   });
@@ -53,7 +53,7 @@ describe('grammar — top-level structure', () => {
 // Interpolation rule validation
 // ---------------------------------------------------------------------------
 
-describe('grammar — interpolation rule', () => {
+describe('grammar  interpolation rule', () => {
   const interp = grammar.repository.interpolation;
 
   it('exists', () => {
@@ -88,10 +88,10 @@ describe('grammar — interpolation rule', () => {
 
 
 // ---------------------------------------------------------------------------
-// Regex pattern validation — all match patterns must be valid
+// Regex pattern validation  all match patterns must be valid
 // ---------------------------------------------------------------------------
 
-describe('grammar — regex validity', () => {
+describe('grammar  regex validity', () => {
   function collectPatterns(obj, patterns = []) {
     if (!obj || typeof obj !== 'object') return patterns;
     if (obj.match) patterns.push({ regex: obj.match, name: obj.name || '(unnamed)' });
@@ -122,7 +122,7 @@ describe('grammar — regex validity', () => {
 // Scope naming conventions
 // ---------------------------------------------------------------------------
 
-describe('grammar — scope naming conventions', () => {
+describe('grammar  scope naming conventions', () => {
   function collectScopes(obj, scopes = [], depth = 0) {
     if (!obj || typeof obj !== 'object') return scopes;
     // Skip the top-level grammar 'name' (it's a display name, not a scope)
@@ -180,7 +180,7 @@ describe('grammar — scope naming conventions', () => {
 // Tokenization behaviour (regex match testing)
 // ---------------------------------------------------------------------------
 
-describe('grammar — tokenization patterns', () => {
+describe('grammar  tokenization patterns', () => {
   const patterns = grammar.repository.interpolation.patterns;
 
   function findPattern(nameFragment) {

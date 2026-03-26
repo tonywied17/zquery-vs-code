@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// zQuery API documentation — shared data for completions & hovers
+// zQuery API documentation  shared data for completions & hovers
 // ---------------------------------------------------------------------------
 
 /** @type {'Function'|'Method'|'Property'|'Variable'|'Module'|'Field'|'Value'|'Snippet'} */
@@ -13,7 +13,7 @@ const dollarMethods = [
     kind: 'Function',
     detail: '(selector, context?) → ZQueryCollection',
     documentation:
-      'Chainable selector — always returns a `ZQueryCollection` (like jQuery).\n' +
+      'Chainable selector  always returns a `ZQueryCollection` (like jQuery).\n' +
       'Accepts CSS selectors, elements, NodeLists, HTML strings, and functions (DOM-ready).\n\n' +
       '```js\n' +
       "$('.card').addClass('active');             // chainable collection\n" +
@@ -28,7 +28,7 @@ const dollarMethods = [
     kind: 'Function',
     detail: '(selector, context?) → ZQueryCollection',
     documentation:
-      'Alias for `$()` — returns a `ZQueryCollection` of all matching elements.\n' +
+      'Alias for `$()`  returns a `ZQueryCollection` of all matching elements.\n' +
       '`queryAll` is the ES module export name for `$.all()`.\n\n' +
       '```js\n' +
       "$.all('.card')           // all .card elements\n" +
@@ -84,7 +84,7 @@ const dollarMethods = [
     kind: 'Function',
     detail: '(selector, ctx?) → Element | null',
     documentation:
-      'Raw `querySelector` — any CSS selector, optional context element. Returns a raw DOM element.\n\n' +
+      'Raw `querySelector`  any CSS selector, optional context element. Returns a raw DOM element.\n\n' +
       '```js\n$.qs(\'.nav-item.active\')        // raw Element\n$.qs(\'li\', navEl)               // scoped to context\n```',
     insertText: "qs('$1')",
   },
@@ -93,7 +93,7 @@ const dollarMethods = [
     kind: 'Function',
     detail: '(selector, ctx?) → Element[]',
     documentation:
-      'Raw `querySelectorAll` — returns a real `Array<Element>` (not a NodeList) with full Array methods.\n\n' +
+      'Raw `querySelectorAll`  returns a real `Array<Element>` (not a NodeList) with full Array methods.\n\n' +
       '```js\n$.qsa(\'.card\').forEach(el => el.classList.add(\'loaded\'));\n$.qsa(\'li\', navEl)  // scoped to context\n```',
     insertText: "qsa('$1')",
   },
@@ -129,9 +129,9 @@ const dollarMethods = [
     detail: '(event, selector, handler) | (event, handler) → void',
     documentation:
       'Global event delegation on `document`, or direct event listener when called with two arguments.\n\n' +
-      '**Delegated (3-arg)** — listens on `document`, fires when a matching descendant is the target:\n' +
+      '**Delegated (3-arg)**  listens on `document`, fires when a matching descendant is the target:\n' +
       "```js\n$.on('click', '.nav-link', function(e) {\n  console.log(this.href);\n});\n```\n\n" +
-      '**Direct (2-arg)** — attaches directly to `document` (ideal for `keydown`, `resize`, etc.):\n' +
+      '**Direct (2-arg)**  attaches directly to `document` (ideal for `keydown`, `resize`, etc.):\n' +
       "```js\n$.on('keydown', (e) => {\n  if (e.key === 'Escape') closeModal();\n});\n```",
     insertText: "on('${1:click}', '${2:selector}', function(e) {\n\t$3\n})",
   },
@@ -149,7 +149,7 @@ const dollarMethods = [
     kind: 'Property',
     detail: 'ZQueryCollection.prototype',
     documentation:
-      'Alias for `ZQueryCollection.prototype` — extend to add custom methods to all collections.\n\n' +
+      'Alias for `ZQueryCollection.prototype`  extend to add custom methods to all collections.\n\n' +
       '```js\n$.fn.disable = function() {\n  return this.prop(\'disabled\', true).addClass(\'disabled\');\n};\n```',
     insertText: 'fn',
   },
@@ -196,7 +196,7 @@ const dollarMethods = [
     kind: 'Function',
     detail: '(fn) → void',
     documentation:
-      'Batch multiple signal writes — effects and computed signals are deferred until the batch completes. ' +
+      'Batch multiple signal writes  effects and computed signals are deferred until the batch completes. ' +
       'Batches can be nested; only the outermost batch flushes notifications.\n\n' +
       '```js\nconst a = $.signal(1);\nconst b = $.signal(2);\n$.batch(() => {\n  a.value = 10;\n  b.value = 20;\n  // effects fire once after this block\n});\n```',
     insertText: 'batch(() => {\n\t$1\n})',
@@ -287,6 +287,16 @@ const dollarMethods = [
     detail: '() → RouterInstance | null',
     documentation: 'Get the currently active router instance.\n\n```js\nconst router = $.getRouter();\nrouter.navigate(\'/settings\');\n```',
     insertText: 'getRouter()',
+  },
+  {
+    name: 'matchRoute',
+    kind: 'Function',
+    detail: '(routes, pathname, fallback?) → { component, params }',
+    documentation:
+      'Standalone, DOM-free route matcher. Resolves a URL pathname against a routes array and returns the matched component name and parsed params.\n\n' +
+      'Uses the same matching rules as the client-side router: `:param` segments, `*` wildcards, first-match-wins.\n\n' +
+      '```js\nimport { matchRoute } from \'zero-query\';\n\nconst routes = [\n  { path: \'/\', component: \'home\' },\n  { path: \'/blog/:slug\', component: \'blog-post\' },\n];\n\nconst { component, params } = matchRoute(routes, \'/blog/hello\');\n// { component: \'blog-post\', params: { slug: \'hello\' } }\n```',
+    insertText: "matchRoute(${1:routes}, '${2:pathname}')",
   },
 
   // -- Router instance methods (shown after $.getRouter() / $.router()) -----
@@ -394,7 +404,7 @@ const dollarMethods = [
     kind: 'Function',
     detail: '(url, opts?) → Promise<HttpResponse>',
     documentation:
-      'HTTP HEAD request. Same as GET but returns only headers — no response body.\n\n' +
+      'HTTP HEAD request. Same as GET but returns only headers  no response body.\n\n' +
       "```js\nconst { status, headers } = await $.head('/api/health');\n```",
     insertText: "head('${1:/api/endpoint}')",
   },
@@ -473,7 +483,7 @@ const dollarMethods = [
     kind: 'Function',
     detail: '(htmlStr) → TrustedHTML',
     documentation:
-      'Mark an HTML string as trusted — it won\'t be escaped inside `$.html`.\n\n' +
+      'Mark an HTML string as trusted  it won\'t be escaped inside `$.html`.\n\n' +
       '```js\nconst bold = $.trust(\'<strong>Bold</strong>\');\nconst out = $.html`<p>${bold}</p>`;\n```',
     insertText: 'trust(${1})',
   },
@@ -574,7 +584,7 @@ const dollarMethods = [
     name: 'version',
     kind: 'Property',
     detail: 'string',
-    documentation: "Library version string (e.g. `'1.0.1'`).",
+    documentation: "Library version string (e.g. `'1.0.5'`).",
     insertText: 'version',
   },
   {
@@ -608,7 +618,7 @@ const dollarMethods = [
     kind: 'Function',
     detail: '(oldEl, newHTML) → Element',
     documentation:
-      'Morph a single element **in place** — diffs attributes and children without replacing the node reference.\n' +
+      'Morph a single element **in place**  diffs attributes and children without replacing the node reference.\n' +
       'When the tag name matches, the element is patched (preserving identity). When the tag differs, the element is replaced.\n\n' +
       '```js\n$.morphElement($.id(\'card\'), \'<div id="card" class="updated">New</div>\');\n```',
     insertText: "morphElement(${1:element}, '${2:newHTML}')",
@@ -629,7 +639,7 @@ const dollarMethods = [
     kind: 'Function',
     detail: '(expr, scope) → any',
     documentation:
-      'CSP-safe expression evaluator — parses and evaluates JS expressions without `eval()` or `new Function()`.\n' +
+      'CSP-safe expression evaluator  parses and evaluates JS expressions without `eval()` or `new Function()`.\n' +
       'Supports property access, arithmetic, comparisons, logical ops, ternary, optional chaining, nullish coalescing, template literals, arrow functions, and more.\n' +
       'Used internally by all template directives.\n\n' +
       '```js\nconst result = $.safeEval(\'count > 0 ? "yes" : "no"\', [state]);\n```',
@@ -678,7 +688,7 @@ const dollarMethods = [
     kind: 'Function',
     detail: 'class TrustedHTML',
     documentation:
-      'TrustedHTML constructor — wrap strings to bypass `$.html` escaping. Prefer `$.trust()` shorthand.\n\n' +
+      'TrustedHTML constructor  wrap strings to bypass `$.html` escaping. Prefer `$.trust()` shorthand.\n\n' +
       '```js\nconst safe = new $.TrustedHTML(\'<b>Bold</b>\');\nconst out = $.html`<p>${safe}</p>`;  // not escaped\n```',
     insertText: 'TrustedHTML',
   },
@@ -687,7 +697,7 @@ const dollarMethods = [
     kind: 'Function',
     detail: 'class EventBus',
     documentation:
-      'EventBus constructor — create additional event bus instances beyond the default `$.bus` singleton.\n\n' +
+      'EventBus constructor  create additional event bus instances beyond the default `$.bus` singleton.\n\n' +
       '```js\nconst myBus = new $.EventBus();\nmyBus.on(\'msg\', (data) => console.log(data));\nmyBus.emit(\'msg\', \'hello\');\n```',
     insertText: 'EventBus',
   },
@@ -799,7 +809,7 @@ const dollarMethods = [
     kind: 'Function',
     detail: '(val) → boolean',
     documentation:
-      'Check if a value is "empty" — `null`, `undefined`, `\'\'`, `[]`, `{}`, or empty `Map`/`Set`.\n\n' +
+      'Check if a value is "empty"  `null`, `undefined`, `\'\'`, `[]`, `{}`, or empty `Map`/`Set`.\n\n' +
       '```js\n$.isEmpty(null)  // true\n$.isEmpty(\'\')    // true\n$.isEmpty([])    // true\n$.isEmpty({})    // true\n$.isEmpty(0)     // false\n```',
     insertText: 'isEmpty(${1})',
   },
@@ -921,7 +931,7 @@ const httpMethods = [
     kind: 'Function',
     detail: '(url, opts?) → Promise<HttpResponse>',
     documentation:
-      'HTTP HEAD request. Same as GET but returns only headers — no response body.\n\n' +
+      'HTTP HEAD request. Same as GET but returns only headers  no response body.\n\n' +
       "```js\nconst { status, headers } = await $.http.head('/api/health');\n```",
     insertText: "head('${1:/api/endpoint}')",
   },
@@ -983,7 +993,7 @@ const httpMethods = [
     name: 'raw',
     kind: 'Function',
     detail: '(url, opts?) → Promise<Response>',
-    documentation: 'Direct passthrough to native `fetch()` — no JSON handling, no interceptors, no timeout.',
+    documentation: 'Direct passthrough to native `fetch()`  no JSON handling, no interceptors, no timeout.',
     insertText: "raw('${1}')",
   },
 ];
@@ -1113,8 +1123,8 @@ const collectionMethods = [
   { name: 'css', kind: 'Method', detail: '(prop) | ({ styles }) → string | this', documentation: 'Get computed style or set inline styles.', insertText: 'css({ $1 })' },
   { name: 'width', kind: 'Method', detail: '() → number', documentation: 'First element\'s width (from `getBoundingClientRect`).', insertText: 'width()' },
   { name: 'height', kind: 'Method', detail: '() → number', documentation: 'First element\'s height.', insertText: 'height()' },
-  { name: 'innerWidth', kind: 'Method', detail: '() → number', documentation: 'First element\'s inner width (`clientWidth` — includes padding, excludes border).', insertText: 'innerWidth()' },
-  { name: 'innerHeight', kind: 'Method', detail: '() → number', documentation: 'First element\'s inner height (`clientHeight` — includes padding, excludes border).', insertText: 'innerHeight()' },
+  { name: 'innerWidth', kind: 'Method', detail: '() → number', documentation: 'First element\'s inner width (`clientWidth`  includes padding, excludes border).', insertText: 'innerWidth()' },
+  { name: 'innerHeight', kind: 'Method', detail: '() → number', documentation: 'First element\'s inner height (`clientHeight`  includes padding, excludes border).', insertText: 'innerHeight()' },
   { name: 'outerWidth', kind: 'Method', detail: '(includeMargin?) → number', documentation: 'First element\'s outer width including border. Pass `true` to include margins.', insertText: 'outerWidth(${1:false})' },
   { name: 'outerHeight', kind: 'Method', detail: '(includeMargin?) → number', documentation: 'First element\'s outer height including border. Pass `true` to include margins.', insertText: 'outerHeight(${1:false})' },
   { name: 'scrollTop', kind: 'Method', detail: '(value?) → number | this', documentation: 'Get or set vertical scroll position.', insertText: 'scrollTop($1)' },
@@ -1123,7 +1133,7 @@ const collectionMethods = [
   { name: 'position', kind: 'Method', detail: '() → { top, left }', documentation: 'Position relative to offset parent.', insertText: 'position()' },
   // Content
   { name: 'html', kind: 'Method', detail: '() | (content) → string | this', documentation: 'Get innerHTML, or set with **auto-morph**: diffs existing children via the morph engine (LIS keyed reconciliation, `isEqualNode()` bail-outs). Empty elements use raw `innerHTML` for fast first-paint.', insertText: 'html($1)' },
-  { name: 'morph', kind: 'Method', detail: '(content) → this', documentation: 'Always morph — run content through the diff engine regardless of whether the element already has children.', insertText: 'morph($1)' },
+  { name: 'morph', kind: 'Method', detail: '(content) → this', documentation: 'Always morph  run content through the diff engine regardless of whether the element already has children.', insertText: 'morph($1)' },
   { name: 'text', kind: 'Method', detail: '() | (content) → string | this', documentation: 'Get or set textContent.', insertText: 'text($1)' },
   { name: 'val', kind: 'Method', detail: '() | (value) → string | this', documentation: 'Get or set input value.', insertText: 'val($1)' },
   // DOM Manipulation
@@ -1163,7 +1173,7 @@ const collectionMethods = [
   { name: 'animate', kind: 'Method', detail: '(props, duration?, easing?) → Promise<ZQueryCollection>', documentation: 'CSS transition animation. Returns a Promise.', insertText: "animate({ $1 }, ${2:300})" },
   { name: 'fadeIn', kind: 'Method', detail: '(duration?) → Promise<ZQueryCollection>', documentation: 'Fade in (opacity 0→1). Default 300 ms.', insertText: 'fadeIn(${1:300})' },
   { name: 'fadeOut', kind: 'Method', detail: '(duration?) → Promise<ZQueryCollection>', documentation: 'Fade out (opacity 1→0) then hide. Default 300 ms.', insertText: 'fadeOut(${1:300})' },
-  { name: 'fadeToggle', kind: 'Method', detail: '(duration?) → Promise<ZQueryCollection>', documentation: 'Toggle fade — fade out visible elements, fade in hidden ones. Default 300 ms.', insertText: 'fadeToggle(${1:300})' },
+  { name: 'fadeToggle', kind: 'Method', detail: '(duration?) → Promise<ZQueryCollection>', documentation: 'Toggle fade  fade out visible elements, fade in hidden ones. Default 300 ms.', insertText: 'fadeToggle(${1:300})' },
   { name: 'fadeTo', kind: 'Method', detail: '(duration, opacity) → Promise<ZQueryCollection>', documentation: 'Fade to a specific opacity value.', insertText: 'fadeTo(${1:300}, ${2:0.5})' },
   { name: 'slideToggle', kind: 'Method', detail: '(duration?) → this', documentation: 'Toggle height with slide animation.', insertText: 'slideToggle(${1:300})' },
   { name: 'slideDown', kind: 'Method', detail: '(duration?) → this', documentation: 'Slide open (animate height from 0 to natural height). Default 300 ms.', insertText: 'slideDown(${1:300})' },
@@ -1210,9 +1220,9 @@ const zDirectives = [
       'Repeat an element for each item in an array. Exposes the loop variable and `$index` inside `{{…}}` expressions.\n\n' +
       '```html\n<li z-for="item in items">\n  {{$index}}: {{item.name}}\n</li>\n```\n\n' +
       '**Additional forms:**\n' +
-      '- `(item, index) in items` — destructured index\n' +
-      '- `n in 5` — number range → `[1, 2, 3, 4, 5]`\n' +
-      '- `(val, key) in object` — object iteration (key/value entries)\n\n' +
+      '- `(item, index) in items`  destructured index\n' +
+      '- `n in 5`  number range → `[1, 2, 3, 4, 5]`\n' +
+      '- `(val, key) in object`  object iteration (key/value entries)\n\n' +
       'Nested loops are supported. Each `z-for` creates its own scope.',
     insertText: 'z-for="$1 in $2"',
   },
@@ -1294,9 +1304,11 @@ const zDirectives = [
     detail: 'Event Binding (z-on:event)',
     documentation:
       'Bind an event to a component method. Identical to `@event` shorthand.\n' +
-      'Supports modifiers: `.prevent`, `.stop`, `.self`, `.once`, `.capture`, `.passive`, `.debounce.{ms}`, `.throttle.{ms}`\n\n' +
+      'Supports modifiers: `.prevent`, `.stop`, `.self`, `.once`, `.capture`, `.passive`, `.outside`, `.debounce.{ms}`, `.throttle.{ms}`\n\n' +
+      '**Key modifiers:** Named shortcuts (`.enter`, `.escape`, `.tab`, `.space`, `.delete`, `.up`, `.down`, `.left`, `.right`) plus **any key** matched case-insensitively against `KeyboardEvent.key` (e.g. `.a`, `.f1`, `.pagedown`, `.+`).\n\n' +
+      '**System modifiers:** `.ctrl`, `.shift`, `.alt`, `.meta` — require the modifier key to be held.\n\n' +
       'Pass `$event` to inject the native DOM event, plus strings, numbers, booleans, `null`, and `state.key` references.\n\n' +
-      '```html\n<button z-on:click="save">Save</button>\n<button z-on:click.prevent="handleClick">Click</button>\n<input z-on:input.debounce.300="search">\n<button z-on:click="doSomething($event, \'foo\')">With args</button>\n```',
+      '```html\n<button z-on:click="save">Save</button>\n<button z-on:click.prevent="handleClick">Click</button>\n<input z-on:input.debounce.300="search">\n<input z-on:keydown.ctrl.s.prevent="save">\n<button z-on:click="doSomething($event, \'foo\')">With args</button>\n```',
     insertText: 'z-on:$1="$2"',
   },
   // -- Router Navigation ---------------------------------------------------
@@ -1304,7 +1316,7 @@ const zDirectives = [
     name: 'z-link',
     detail: 'Router Navigation Link',
     documentation:
-      'SPA navigation link — clicks are intercepted by the router (no page reload).\n\n' +
+      'SPA navigation link  clicks are intercepted by the router (no page reload).\n\n' +
       '```html\n<a z-link="/">Home</a>\n<a z-link="/user/42">Profile</a>\n```\n\n' +
       'For **dynamic paths**, use `:z-link` binding or `z-link-params`:\n' +
       '```html\n<a :z-link="\'/user/\' + userId">Profile</a>\n<a z-link="/user/:id" z-link-params=\'{"id": "${item.id}"}\'>${item.name}</a>\n```',
@@ -1317,7 +1329,7 @@ const zDirectives = [
       'JSON attribute that provides `:param` values for the sibling `z-link` path. ' +
       'The router interpolates each key into the path before navigating.\n\n' +
       '```html\n<a z-link="/user/:id" z-link-params=\'{"id": "42"}\'> User 42 </a>\n```\n\n' +
-      '**Inside z-for loops** — use template expressions:\n' +
+      '**Inside z-for loops**  use template expressions:\n' +
       '```html\n<a z-for="user in users"\n   z-link="/user/:id"\n   z-link-params=\'{"id": "${user.id}"}\'>\n  ${user.name}\n</a>\n```',
     insertText: 'z-link-params=\'{"$1": "$2"}\'',
   },
@@ -1325,7 +1337,7 @@ const zDirectives = [
     name: 'z-to-top',
     detail: 'Scroll to Top on Navigation',
     documentation:
-      'Modifier for `z-link` — scrolls the page to the top after SPA navigation. ' +
+      'Modifier for `z-link`  scrolls the page to the top after SPA navigation. ' +
       'Accepts an optional value of `"instant"` (default) or `"smooth"`.\n\n' +
       '```html\n<!-- Instant scroll (default) -->\n<a z-link="/" z-to-top>Home</a>\n<a z-link="/about" z-to-top="instant">About</a>\n\n' +
       '<!-- Smooth scroll -->\n<a z-link="/docs" z-to-top="smooth">Docs</a>\n```\n\n' +
@@ -1405,7 +1417,7 @@ const zDirectives = [
     detail: 'Keyed Reconciliation',
     documentation:
       'Assign a unique key to elements inside `z-for` loops for efficient DOM morphing. ' +
-      'When the list is re-rendered, `z-key` lets the morph engine match old and new elements by identity instead of position — preserving focus, animations, and local state.\n\n' +
+      'When the list is re-rendered, `z-key` lets the morph engine match old and new elements by identity instead of position  preserving focus, animations, and local state.\n\n' +
       '```html\n<li z-for="item in items" z-key="{{item.id}}">\n  {{item.name}}\n</li>\n```',
     insertText: 'z-key="{{$1}}"',
   },
@@ -1425,7 +1437,7 @@ const zDirectives = [
       'Automatically adds a CSS class to the element when the current route matches its `z-link` path. ' +
       'Default class is `active`. Provide a custom class name as the attribute value.\n\n' +
       '```html\n<!-- Adds "active" class when on / -->\n<a z-link="/" z-active-route>Home</a>\n\n<!-- Custom class name -->\n<a z-link="/settings" z-active-route="current">Settings</a>\n```\n\n' +
-      'Matching uses `startsWith` — so `/docs` also matches `/docs/router`. ' +
+      'Matching uses `startsWith`  so `/docs` also matches `/docs/router`. ' +
       'The root path `/` uses exact matching to avoid always being active.',
     insertText: 'z-active-route="${1:active}"',
   },
@@ -1513,7 +1525,7 @@ const eventDirectives = [
   {
     name: '@submit.prevent',
     detail: 'Submit + preventDefault',
-    documentation: 'Submit handler with `e.preventDefault()` — the most common form pattern.\n\n```html\n<form @submit.prevent="handleSubmit">...</form>\n```',
+    documentation: 'Submit handler with `e.preventDefault()`  the most common form pattern.\n\n```html\n<form @submit.prevent="handleSubmit">...</form>\n```',
     insertText: '@submit.prevent="$1"',
   },
   {
@@ -1539,13 +1551,36 @@ const eventDirectives = [
   {
     name: '@keydown',
     detail: 'Keydown Event',
-    documentation: 'Fires when a key is pressed down.',
+    documentation:
+      'Fires when a key is pressed down. Supports **key modifiers** — named shortcuts (`.enter`, `.escape`, `.tab`, `.space`, `.delete`, `.up`, `.down`, `.left`, `.right`) plus **any key** matched case-insensitively against `KeyboardEvent.key` (`.a`, `.f1`, `.pagedown`, `.+`).\n\n' +
+      'Combine with system modifiers (`.ctrl`, `.shift`, `.alt`, `.meta`) and behavior modifiers (`.prevent`, `.stop`).\n\n' +
+      '```html\n<input @keydown.enter="submit">\n<input @keydown.escape="cancel">\n<input @keydown.ctrl.s.prevent="save">\n<input @keydown.a="onLetterA">\n<input @keydown.f1.prevent="showHelp">\n```',
     insertText: '@keydown="$1"',
+  },
+  {
+    name: '@keydown.enter',
+    detail: 'Keydown (Enter)',
+    documentation: 'Keydown handler filtered to only fire on the Enter key.',
+    insertText: '@keydown.enter="$1"',
+  },
+  {
+    name: '@keydown.escape',
+    detail: 'Keydown (Escape)',
+    documentation: 'Keydown handler filtered to only fire on the Escape key.',
+    insertText: '@keydown.escape="$1"',
+  },
+  {
+    name: '@keydown.ctrl.s',
+    detail: 'Keydown (Ctrl+S)',
+    documentation: 'Keydown handler for Ctrl+S. Typically paired with `.prevent` to override browser save.\n\n```html\n<input @keydown.ctrl.s.prevent="save">\n```',
+    insertText: '@keydown.ctrl.s.prevent="$1"',
   },
   {
     name: '@keyup',
     detail: 'Keyup Event',
-    documentation: 'Fires when a key is released.',
+    documentation:
+      'Fires when a key is released. Supports the same **key modifiers** as `@keydown`.\n\n' +
+      '```html\n<input @keyup.enter="submit">\n<input @keyup.escape="close">\n```',
     insertText: '@keyup="$1"',
   },
   {
@@ -1618,7 +1653,7 @@ const eventDirectives = [
 const componentKeys = [
   { name: 'state', kind: 'Property', detail: 'object | () => object', documentation: 'Initial reactive state. Function form recommended for reusability.', insertText: 'state: () => ({ $1 }),' },
   { name: 'render', kind: 'Method', detail: '() → string', documentation: 'Returns HTML string. Called on every state change. `this` is the component instance.', insertText: 'render() {\n\treturn `$1`;\n},' },
-  { name: 'styles', kind: 'Property', detail: 'string', documentation: 'CSS string — automatically scoped to this component\'s root element.', insertText: 'styles: `\n\t$1\n`,' },
+  { name: 'styles', kind: 'Property', detail: 'string', documentation: 'CSS string  automatically scoped to this component\'s root element.', insertText: 'styles: `\n\t$1\n`,' },
   { name: 'templateUrl', kind: 'Property', detail: 'string | string[] | { key: url }', documentation: 'URL to external HTML template file(s). If `render()` is also defined, `render()` takes priority.', insertText: "templateUrl: '$1'," },
   { name: 'styleUrl', kind: 'Property', detail: 'string | string[]', documentation: 'URL(s) to external CSS file(s). Fetched and scoped automatically.', insertText: "styleUrl: '$1'," },
   {
@@ -1627,13 +1662,13 @@ const componentKeys = [
     detail: '{ dir, param, default, ext?, items }',
     documentation:
       'Declarative multi-page config with **lazy loading**.\n\n' +
-      'Only the active page is fetched on first render — remaining pages are prefetched in the background for instant navigation.\n\n' +
+      'Only the active page is fetched on first render  remaining pages are prefetched in the background for instant navigation.\n\n' +
       '```js\npages: {\n  dir:     \'pages\',\n  param:   \'section\',\n  default: \'getting-started\',\n  items: [\n    \'getting-started\',\n    { id: \'http\', label: \'HTTP Client\' },\n  ],\n}\n```\n\n' +
       '**Exposes on `this`:**\n' +
-      '- `this.pages` — `Array<{id, label}>` normalized metadata\n' +
-      '- `this.activePage` — current page id from route param\n' +
-      '- `this.templates` — `{ id: \'…html…\' }` keyed template map\n\n' +
-      '**Interactivity:** Page HTML is static content. To add interactive widgets, embed a registered component tag (e.g. `<my-widget></my-widget>`) inside the page HTML — the component system initializes it automatically.',
+      '- `this.pages`  `Array<{id, label}>` normalized metadata\n' +
+      '- `this.activePage`  current page id from route param\n' +
+      '- `this.templates`  `{ id: \'…html…\' }` keyed template map\n\n' +
+      '**Interactivity:** Page HTML is static content. To add interactive widgets, embed a registered component tag (e.g. `<my-widget></my-widget>`) inside the page HTML  the component system initializes it automatically.',
     insertText: "pages: {\n\tdir:     '$1',\n\tparam:   '$2',\n\tdefault: '$3',\n\titems: [\n\t\t'$3',\n\t\t$4\n\t],\n},",
   },
   { name: 'base', kind: 'Property', detail: 'string', documentation: 'Override for the base path used to resolve relative `templateUrl`, `styleUrl`, and `pages.dir` URLs. Normally auto-detected from the component file.', insertText: "base: '$1'," },
@@ -1641,13 +1676,13 @@ const componentKeys = [
   { name: 'mounted', kind: 'Method', detail: '() → void', documentation: 'Called once after first render and DOM insertion.', insertText: 'mounted() {\n\t$1\n},' },
   { name: 'updated', kind: 'Method', detail: '() → void', documentation: 'Called after every subsequent re-render.', insertText: 'updated() {\n\t$1\n},' },
   { name: 'destroyed', kind: 'Method', detail: '() → void', documentation: 'Called when the component is destroyed. Clean up here.', insertText: 'destroyed() {\n\t$1\n},' },
-  { name: 'computed', kind: 'Property', detail: '{ name: (state) => value }', documentation: 'Define lazy computed getters derived from state. Accessed as regular state properties — they recompute automatically when dependencies change.\n\n```js\ncomputed: {\n  fullName(state) { return state.first + \' \' + state.last; },\n  itemCount(state) { return state.items.length; },\n}\n```\n\nUse in templates: `<span z-text="fullName"></span>`', insertText: 'computed: {\n\t${1:name}(state) { return ${2:state.value}; },\n},' },
+  { name: 'computed', kind: 'Property', detail: '{ name: (state) => value }', documentation: 'Define lazy computed getters derived from state. Accessed as regular state properties  they recompute automatically when dependencies change.\n\n```js\ncomputed: {\n  fullName(state) { return state.first + \' \' + state.last; },\n  itemCount(state) { return state.items.length; },\n}\n```\n\nUse in templates: `<span z-text="fullName"></span>`', insertText: 'computed: {\n\t${1:name}(state) { return ${2:state.value}; },\n},' },
   { name: 'watch', kind: 'Property', detail: '{ key: (newVal, oldVal) => void }', documentation: 'Watch state keys and run callbacks when they change. Watchers fire after the state update and before re-render.\n\n```js\nwatch: {\n  selectedId(newVal, oldVal) {\n    console.log(`Changed from ${oldVal} to ${newVal}`);\n    this.loadDetail(newVal);\n  },\n}\n```', insertText: 'watch: {\n\t${1:key}(newVal, oldVal) {\n\t\t$2\n\t},\n},' },
 ];
 
 
 // ---------------------------------------------------------------------------
-// Store Instance Methods — methods on the object returned by $.store() / $.getStore()
+// Store Instance Methods  methods on the object returned by $.store() / $.getStore()
 // ---------------------------------------------------------------------------
 
 const storeInstanceMethods = [
@@ -1703,6 +1738,107 @@ const storeInstanceMethods = [
   },
 ];
 
+// ---------------------------------------------------------------------------
+// SSR module exports  (import from 'zero-query/ssr')
+// ---------------------------------------------------------------------------
+const ssrExports = [
+  {
+    name: 'createSSRApp',
+    kind: 'Function',
+    detail: '() → SSRApp',
+    documentation:
+      'Create an SSR application instance for server-side rendering.\n\n' +
+      '```js\nimport { createSSRApp } from \'zero-query/ssr\';\n\nconst app = createSSRApp();\napp.component(\'home\', homeDef);\nconst html = await app.renderToString(\'home\');\n```',
+    insertText: 'createSSRApp()',
+  },
+  {
+    name: 'renderToString',
+    kind: 'Function',
+    detail: '(definition, props?) → string',
+    documentation:
+      'Quick one-shot render of a component definition to an HTML string. No SSRApp instance needed.\n\n' +
+      '```js\nimport { renderToString } from \'zero-query/ssr\';\n\nconst html = renderToString({\n  state: () => ({ msg: \'Hi\' }),\n  render() { return `<p>${this.state.msg}</p>`; }\n});\n```',
+    insertText: "renderToString(${1:definition})",
+  },
+  {
+    name: 'escapeHtml',
+    kind: 'Function',
+    detail: '(str) → string',
+    documentation:
+      'Escape HTML entities (`&`, `<`, `>`, `"`, `\'`) for safe embedding in HTML.\n\n' +
+      '```js\nimport { escapeHtml } from \'zero-query/ssr\';\nescapeHtml(\'<script>alert(1)</script>\');\n// → \'&lt;script&gt;alert(1)&lt;/script&gt;\'\n```',
+    insertText: 'escapeHtml(${1:str})',
+  },
+  {
+    name: 'matchRoute',
+    kind: 'Function',
+    detail: '(routes, pathname, fallback?) → { component, params }',
+    documentation:
+      'Re-exported from `zero-query` for convenience. Standalone, DOM-free route matcher.\n\n' +
+      '```js\nimport { matchRoute } from \'zero-query/ssr\';\nconst { component, params } = matchRoute(routes, req.url);\n```',
+    insertText: "matchRoute(${1:routes}, ${2:pathname})",
+  },
+];
+
+// SSRApp instance methods (after createSSRApp())
+const ssrAppMethods = [
+  {
+    name: 'component',
+    kind: 'Method',
+    detail: '(name, definition) → void',
+    documentation:
+      'Register a component definition with the SSR app.\n\n' +
+      '```js\napp.component(\'home-page\', {\n  state: () => ({ title: \'Home\' }),\n  render() { return `<h1>${this.state.title}</h1>`; }\n});\n```',
+    insertText: "component('${1:name}', ${2:definition})",
+  },
+  {
+    name: 'has',
+    kind: 'Method',
+    detail: '(name) → boolean',
+    documentation:
+      'Check whether a component is registered.\n\n```js\nif (app.has(\'blog-post\')) { /* ... */ }\n```',
+    insertText: "has('${1:name}')",
+  },
+  {
+    name: 'renderToString',
+    kind: 'Method',
+    detail: '(name, props?, options?) → Promise<string>',
+    documentation:
+      'Render a registered component to an HTML string.\n\n' +
+      '```js\nconst html = await app.renderToString(\'home-page\', { user });\n```\n\n' +
+      'Options: `{ hydrate: true }` adds `data-zq-ssr` attribute for client hydration. `{ mode: \'fragment\' }` omits the wrapper tag.',
+    insertText: "renderToString('${1:name}', ${2:props})",
+  },
+  {
+    name: 'renderPage',
+    kind: 'Method',
+    detail: '(options) → Promise<string>',
+    documentation:
+      'Render a full HTML page from scratch.\n\n' +
+      '```js\nconst page = await app.renderPage({\n  component: \'home\',\n  title: \'My App\',\n  description: \'Welcome\',\n  styles: [\'/app.css\'],\n  scripts: [\'/app.js\'],\n  head: { og: { title: \'My App\' } },\n});\n```',
+    insertText: "renderPage({\n\tcomponent: '${1:name}',\n\ttitle: '${2:Page Title}',\n\tdescription: '${3:Description}',\n\tstyles: ['${4:/app.css}'],\n\tscripts: ['${5:/app.js}'],\n})",
+  },
+  {
+    name: 'renderBatch',
+    kind: 'Method',
+    detail: '(entries) → Promise<Map<string, string>>',
+    documentation:
+      'Render multiple components in parallel. Returns a Map of name → HTML.\n\n' +
+      '```js\nconst results = await app.renderBatch([\n  { name: \'header\' },\n  { name: \'hero\', props: { title: \'Hi\' } },\n]);\nresults.get(\'header\'); // HTML string\n```',
+    insertText: "renderBatch([\n\t{ name: '${1:component}' },\n])",
+  },
+  {
+    name: 'renderShell',
+    kind: 'Method',
+    detail: '(shell, options) → Promise<string>',
+    documentation:
+      'Inject SSR-rendered content into an existing HTML shell template (your `index.html`).\n\n' +
+      'Handles `<z-outlet>` injection, `<title>` replacement, `<meta name="description">` replacement, Open Graph tag replacement/injection, and `window.__SSR_DATA__` hydration script.\n\n' +
+      '```js\nconst html = await app.renderShell(indexHtml, {\n  component: \'blog-post\',\n  props: { slug },\n  title: post.title,\n  description: post.excerpt,\n  og: { title: post.title, image: post.image },\n  ssrData: { post },\n});\n```',
+    insertText: "renderShell(${1:shellHtml}, {\n\tcomponent: '${2:name}',\n\tprops: { ${3} },\n\ttitle: '${4:Page Title}',\n\tdescription: '${5:Description}',\n})",
+  },
+];
+
 module.exports = {
   dollarMethods,
   httpMethods,
@@ -1713,4 +1849,6 @@ module.exports = {
   zDirectives,
   eventDirectives,
   componentKeys,
+  ssrExports,
+  ssrAppMethods,
 };

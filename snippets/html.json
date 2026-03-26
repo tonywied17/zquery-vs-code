@@ -322,14 +322,42 @@
     "body": [
       "@keydown=\"${1:handleKey}\""
     ],
-    "description": "zQuery keydown event binding."
+    "description": "zQuery keydown event binding. Supports key modifiers — named shortcuts (.enter, .escape, .tab, .space, .delete, .up, .down, .left, .right) and any key via KeyboardEvent.key (.a, .f1, .pagedown)."
+  },
+  "@keydown.enter": {
+    "prefix": "@keydown-enter",
+    "body": [
+      "@keydown.enter=\"${1:methodName}\""
+    ],
+    "description": "zQuery keydown filtered to Enter key."
+  },
+  "@keydown.escape": {
+    "prefix": "@keydown-escape",
+    "body": [
+      "@keydown.escape=\"${1:methodName}\""
+    ],
+    "description": "zQuery keydown filtered to Escape key."
+  },
+  "@keydown.ctrl.s.prevent": {
+    "prefix": "@keydown-ctrl-s",
+    "body": [
+      "@keydown.ctrl.s.prevent=\"${1:methodName}\""
+    ],
+    "description": "zQuery keydown for Ctrl+S with preventDefault (overrides browser save)."
+  },
+  "@keydown.{key}": {
+    "prefix": "@keydown-key",
+    "body": [
+      "@keydown.${1:key}=\"${2:methodName}\""
+    ],
+    "description": "zQuery keydown filtered to any key — matches case-insensitively against KeyboardEvent.key (e.g. a, f1, pagedown, +)."
   },
   "@keyup Handler": {
     "prefix": "@keyup",
     "body": [
       "@keyup=\"${1:handleKey}\""
     ],
-    "description": "zQuery keyup event binding."
+    "description": "zQuery keyup event binding. Supports the same key modifiers as @keydown."
   },
   "@event (Custom)": {
     "prefix": "@event",

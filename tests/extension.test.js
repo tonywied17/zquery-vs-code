@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Tests for extension.js  — Activation / Registration
+// Tests for extension.js   Activation / Registration
 // ---------------------------------------------------------------------------
 
 // globals: true in vitest.config.js provides describe/it/expect

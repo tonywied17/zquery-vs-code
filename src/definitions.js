@@ -67,7 +67,7 @@ function isInsideDirectiveValue(lineText, offset) {
  */
 async function findOwningComponent(document, position) {
   if (document.languageId !== 'html') {
-    // JS / TS — scan backwards for the enclosing $.component() call
+    // JS / TS  scan backwards for the enclosing $.component() call
     const text = document.getText();
     const cursorOffset = document.offsetAt(position);
     const beforeText = text.substring(0, cursorOffset);
@@ -83,7 +83,7 @@ async function findOwningComponent(document, position) {
     return null;
   }
 
-  // HTML file — search workspace for a component that uses this template
+  // HTML file  search workspace for a component that uses this template
   const htmlFileName = path.basename(document.uri.fsPath);
   let files;
   try {
@@ -109,7 +109,7 @@ async function findOwningComponent(document, position) {
     const compRegex = /\$\.component\s*\(\s*['"][^'"]+['"]\s*,\s*\{/g;
     let compMatch;
     while ((compMatch = compRegex.exec(text)) !== null) {
-      // Grab a reasonable chunk so we can check for the templateUrl key
+      // Grab a reasonable chunk so can check for the templateUrl key
       const block = text.substring(
         compMatch.index,
         Math.min(text.length, compMatch.index + 5000),
@@ -129,7 +129,7 @@ async function findOwningComponent(document, position) {
  * Find a property / method definition inside a component definition block.
  *
  * If `dotPath` is provided (e.g. ['user', 'profile', 'name']), and
- * `segmentIndex` indicates which segment the cursor is on, we try to
+ * `segmentIndex` indicates which segment the cursor is on, try to
  * drill into the state object's initialiser to land on the nested key.
  *
  * Returns a Location pointing at the identifier.
@@ -223,7 +223,7 @@ function findNestedProperty(searchText, componentStart, dotPath, segmentIndex, d
     if (!keyMatch) return null;
 
     if (i === segmentIndex) {
-      // This is the target — return its location
+      // This is the target  return its location
       const offset = componentStart + scopeStart + keyMatch.index + keyMatch[0].indexOf(segment);
       return new vscode.Location(doc.uri, doc.positionAt(offset));
     }
@@ -484,7 +484,7 @@ const definitionProvider = {
             return zForTarget;
           }
           // For deeper segments of a z-for var (e.g. clicking `name` in
-          // `e.name`), we can't statically resolve into the array item type,
+          // `e.name`), can't statically resolve into the array item type,
           // so fall through to best-effort search.
         }
 
