@@ -15,7 +15,7 @@ class Range {
       this.start = new Position(startLineOrPos, startCharOrEnd);
       this.end = new Position(endLine, endChar);
     } else if (typeof startLineOrPos === 'number' && endLine === undefined) {
-      // Range(startLine, startChar)  — used as two-arg shorthand
+      // Range(startLine, startChar)   used as two-arg shorthand
       this.start = new Position(startLineOrPos, startCharOrEnd || 0);
       this.end = new Position(startLineOrPos, startCharOrEnd || 0);
     } else {

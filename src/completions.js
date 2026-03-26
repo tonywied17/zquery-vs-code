@@ -63,7 +63,7 @@ const jsDotProvider = {
 
     const linePrefix = document.lineAt(position).text.substring(0, position.character);
 
-    // Sub-namespace completions (check these first — they are more specific)
+    // Sub-namespace completions (check these first  they are more specific)
     if (/(?:^|[^.\w])\$\.http\.\s*$/.test(linePrefix) || /zQuery\.http\.\s*$/.test(linePrefix)) {
       return docs.httpMethods.map((e, i) => toCompletion(e, String(i).padStart(2, '0')));
     }
@@ -152,6 +152,26 @@ const jsComponentKeyProvider = {
 };
 
 
+/**
+ * Provides SSRApp instance method completions after patterns like:
+ *   app.          (variable named app, ssrApp, etc.)
+ *   createSSRApp().
+ */
+const jsSsrAppProvider = {
+  provideCompletionItems(document, position) {
+    if (!vscode.workspace.getConfiguration('zquery').get('enable', true)) return;
+
+    const linePrefix = document.lineAt(position).text.substring(0, position.character);
+
+    if (/(?:ssrApp|createSSRApp\s*\(\s*\))\.\s*$/.test(linePrefix)) {
+      return docs.ssrAppMethods.map((e, i) => toCompletion(e, String(i).padStart(2, '0')));
+    }
+
+    return undefined;
+  },
+};
+
+
 // -- HTML directive provider ------------------------------------------------
 
 const HTML_SELECTOR = [
@@ -163,8 +183,8 @@ const HTML_SELECTOR = [
 
 /**
  * Provides completions for zQuery HTML directives:
- *   @event  — event binding directives (@click, @submit, etc.)
- *   z-*     — z-model, z-ref, z-link, z-to-top, z-lazy, z-trim, z-number
+ *   @event   event binding directives (@click, @submit, etc.)
+ *   z-*      z-model, z-ref, z-link, z-to-top, z-lazy, z-trim, z-number
  */
 const htmlDirectiveProvider = {
   provideCompletionItems(document, position) {
@@ -173,7 +193,7 @@ const htmlDirectiveProvider = {
     const lineText = document.lineAt(position).text;
     const prefix = lineText.substring(0, position.character);
 
-    // We want to trigger inside HTML tags. Quick check: look for an unclosed <
+    // want to trigger inside HTML tags. Quick check: look for an unclosed <
     const insideTag = isInsideTag(prefix);
 
     // Event directives: triggered by @
@@ -249,6 +269,7 @@ function registerCompletionProviders(context) {
     vscode.languages.registerCompletionItemProvider(JS_SELECTOR, jsDotProvider, '.'),
     vscode.languages.registerCompletionItemProvider(JS_SELECTOR, jsStoreInstanceProvider, '.'),
     vscode.languages.registerCompletionItemProvider(JS_SELECTOR, jsCollectionProvider, '.'),
+    vscode.languages.registerCompletionItemProvider(JS_SELECTOR, jsSsrAppProvider, '.'),
     vscode.languages.registerCompletionItemProvider(JS_SELECTOR, jsComponentKeyProvider),
     vscode.languages.registerCompletionItemProvider(HTML_SELECTOR, htmlDirectiveProvider, '@', '-', ':'),
   );

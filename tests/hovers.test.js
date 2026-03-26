@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Tests for hovers.js  — Hover provider helpers
+// Tests for hovers.js   Hover provider helpers
 // ---------------------------------------------------------------------------
 
 const vscode = require('../tests/__mocks__/vscode');
@@ -231,6 +231,22 @@ describe('hover lookup patterns', () => {
 
     it('matches z-on', () => {
       expect('z-on'.match(regex)[1]).toBe('z-on');
+    });
+  });
+
+  describe('SSR app instance pattern', () => {
+    const regex = /(?:ssrApp|createSSRApp\s*\(\s*\))\s*\.\s*\w*$/;
+
+    it('matches ssrApp.renderShell', () => {
+      expect(regex.test('ssrApp.renderShell')).toBe(true);
+    });
+
+    it('matches createSSRApp().component', () => {
+      expect(regex.test('createSSRApp().component')).toBe(true);
+    });
+
+    it('does not match plain app.', () => {
+      expect(regex.test('app.renderShell')).toBe(false);
     });
   });
 });

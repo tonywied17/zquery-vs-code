@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Tests for definitions.js  — Go-to-Definition helpers
+// Tests for definitions.js   Go-to-Definition helpers
 // ---------------------------------------------------------------------------
 
 const { _test } = require('../src/definitions');

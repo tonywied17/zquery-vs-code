@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// zQuery for VS Code — Extension Entry Point
+// zQuery for VS Code  Extension Entry Point
 // ---------------------------------------------------------------------------
 
 const vscode = require('vscode');
