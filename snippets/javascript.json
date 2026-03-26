@@ -925,7 +925,7 @@
     "body": [
       "import {",
       "\t$, ${1:component, mount, mountAll},",
-      "\t${2:createRouter, getRouter},",
+      "\t${2:createRouter, getRouter, matchRoute},",
       "\t${3:createStore, getStore},",
       "} from 'zero-query';"
     ],
@@ -1347,5 +1347,104 @@
       ")"
     ],
     "description": "Bind mouseenter and mouseleave handlers."
+  },
+
+  "zQuery matchRoute": {
+    "prefix": "zq-matchroute",
+    "body": [
+      "const { component, params } = matchRoute(${1:routes}, '${2:/path}');"
+    ],
+    "description": "Match a URL pathname against a routes array (DOM-free)."
+  },
+
+  "zQuery SSR Import": {
+    "prefix": "zq-ssr-import",
+    "body": [
+      "import { ${1:createSSRApp, matchRoute, escapeHtml} } from 'zero-query/ssr';"
+    ],
+    "description": "Import SSR utilities from zero-query/ssr."
+  },
+  "zQuery SSR App Setup": {
+    "prefix": "zq-ssr-app",
+    "body": [
+      "import { createSSRApp, matchRoute } from 'zero-query/ssr';",
+      "",
+      "const app = createSSRApp();",
+      "app.component('${1:name}', ${2:definition});",
+      ""
+    ],
+    "description": "Create an SSR app instance and register a component."
+  },
+  "zQuery SSR renderToString": {
+    "prefix": "zq-ssr-render",
+    "body": [
+      "const html = await app.renderToString('${1:component}', { ${2} });"
+    ],
+    "description": "Render a registered component to an HTML string."
+  },
+  "zQuery SSR renderPage": {
+    "prefix": "zq-ssr-renderpage",
+    "body": [
+      "const page = await app.renderPage({",
+      "\tcomponent: '${1:name}',",
+      "\ttitle: '${2:Page Title}',",
+      "\tdescription: '${3:Description}',",
+      "\tstyles: ['${4:/app.css}'],",
+      "\tscripts: ['${5:/app.js}'],",
+      "});"
+    ],
+    "description": "Render a full HTML page from scratch with the SSR app."
+  },
+  "zQuery SSR renderShell": {
+    "prefix": "zq-ssr-rendershell",
+    "body": [
+      "const html = await app.renderShell(${1:indexHtml}, {",
+      "\tcomponent: '${2:name}',",
+      "\tprops: { ${3} },",
+      "\ttitle: '${4:Page Title}',",
+      "\tdescription: '${5:Description}',",
+      "\tog: { title: '${6:OG Title}' },",
+      "\tssrData: { ${7} },",
+      "});"
+    ],
+    "description": "Inject SSR content into an existing HTML shell template."
+  },
+  "zQuery SSR renderBatch": {
+    "prefix": "zq-ssr-renderbatch",
+    "body": [
+      "const results = await app.renderBatch([",
+      "\t{ name: '${1:component}', props: { ${2} } },",
+      "]);"
+    ],
+    "description": "Render multiple components in parallel."
+  },
+  "zQuery SSR Component": {
+    "prefix": "zq-ssr-component",
+    "body": [
+      "app.component('${1:name}', {",
+      "\tstate: () => ({",
+      "\t\t${2:key}: ${3:value},",
+      "\t}),",
+      "\trender() {",
+      "\t\treturn \\`${4:<div>\\${this.state.$2}</div>}\\`;",
+      "\t},",
+      "});"
+    ],
+    "description": "Register a component definition with an SSR app."
+  },
+  "zQuery SSR Express Handler": {
+    "prefix": "zq-ssr-express",
+    "body": [
+      "app.get('${1:/*}', async (req, res) => {",
+      "\tconst { component, params } = matchRoute(routes, req.path);",
+      "\tconst html = await ssrApp.renderShell(indexHtml, {",
+      "\t\tcomponent,",
+      "\t\tprops: { ...params },",
+      "\t\ttitle: '${2:My App}',",
+      "\t});",
+      "\tres.send(html);",
+      "});"
+    ],
+    "description": "Express route handler with SSR rendering."
   }
 }

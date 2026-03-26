@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Tests for snippets — Structure & syntax validation
+// Tests for snippets  Structure & syntax validation
 // ---------------------------------------------------------------------------
 
 const fs = require('fs');
@@ -23,7 +23,7 @@ function getEntries(snippets) {
 function describeSnippets(label, snippets) {
   const entries = getEntries(snippets);
 
-  describe(`${label} — structure`, () => {
+  describe(`${label}  structure`, () => {
     it('has at least one snippet', () => {
       expect(entries.length).toBeGreaterThan(0);
     });
@@ -53,7 +53,7 @@ function describeSnippets(label, snippets) {
     });
   });
 
-  describe(`${label} — no duplicate prefixes`, () => {
+  describe(`${label}  no duplicate prefixes`, () => {
     it('all prefixes are unique', () => {
       const prefixes = entries.map(([, s]) => s.prefix);
       const seen = new Set();
@@ -66,12 +66,12 @@ function describeSnippets(label, snippets) {
     });
   });
 
-  describe(`${label} — tab-stop syntax`, () => {
+  describe(`${label}  tab-stop syntax`, () => {
     // Tabstops: $1, $2, ${1:placeholder}, ${1|choice1,choice2|}
     // Verify no obviously broken placeholders like unclosed ${ without }
     it.each(entries)('%s has balanced snippet placeholders', (_name, snippet) => {
       const joined = snippet.body.join('\n');
-      // Count ${ and } — every ${ should have a matching }
+      // Count ${ and }  every ${ should have a matching }
       const opens = (joined.match(/\$\{/g) || []).length;
       const closes = (joined.match(/\}/g) || []).length;
       // closes >= opens because } can appear in other contexts (e.g. CSS)
@@ -93,7 +93,7 @@ function describeSnippets(label, snippets) {
 
 describeSnippets('HTML snippets', htmlSnippets);
 
-describe('HTML snippets — content validation', () => {
+describe('HTML snippets  content validation', () => {
   const entries = getEntries(htmlSnippets);
 
   it('contains core z-* directive snippets', () => {
@@ -144,7 +144,7 @@ describe('HTML snippets — content validation', () => {
 
 describeSnippets('JavaScript snippets', jsSnippets);
 
-describe('JavaScript snippets — content validation', () => {
+describe('JavaScript snippets  content validation', () => {
   const entries = getEntries(jsSnippets);
 
   it('contains core zQuery snippets', () => {
@@ -190,5 +190,36 @@ describe('JavaScript snippets — content validation', () => {
     expect(router).toBeDefined();
     const body = router[1].body.join('\n');
     expect(body).toContain('$.router');
+  });
+
+  it('contains matchRoute snippet', () => {
+    const prefixes = entries.map(([, s]) => s.prefix);
+    expect(prefixes).toContain('zq-matchroute');
+  });
+
+  it('contains SSR snippets', () => {
+    const prefixes = entries.map(([, s]) => s.prefix);
+    expect(prefixes).toContain('zq-ssr-import');
+    expect(prefixes).toContain('zq-ssr-app');
+    expect(prefixes).toContain('zq-ssr-render');
+    expect(prefixes).toContain('zq-ssr-renderpage');
+    expect(prefixes).toContain('zq-ssr-rendershell');
+    expect(prefixes).toContain('zq-ssr-renderbatch');
+    expect(prefixes).toContain('zq-ssr-component');
+    expect(prefixes).toContain('zq-ssr-express');
+  });
+
+  it('SSR import snippet references zero-query/ssr', () => {
+    const ssrImport = entries.find(([, s]) => s.prefix === 'zq-ssr-import');
+    expect(ssrImport).toBeDefined();
+    const body = ssrImport[1].body.join('\n');
+    expect(body).toContain("'zero-query/ssr'");
+  });
+
+  it('import snippet includes matchRoute', () => {
+    const imp = entries.find(([, s]) => s.prefix === 'zq-import');
+    expect(imp).toBeDefined();
+    const body = imp[1].body.join('\n');
+    expect(body).toContain('matchRoute');
   });
 });

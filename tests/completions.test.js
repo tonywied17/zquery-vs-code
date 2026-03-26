@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Tests for completions.js  — Completion provider helpers
+// Tests for completions.js   Completion provider helpers
 // ---------------------------------------------------------------------------
 
 const vscode = require('../tests/__mocks__/vscode');
@@ -35,7 +35,7 @@ describe('isInsideTag', () => {
     expect(isInsideTag('<br />')).toBe(false);
   });
 
-  it('handles multiple tags — only checks last open/close', () => {
+  it('handles multiple tags  only checks last open/close', () => {
     expect(isInsideTag('<div><span ')).toBe(true);
     expect(isInsideTag('<div></div><span ')).toBe(true);
     expect(isInsideTag('<div></div><span>')).toBe(false);
@@ -197,6 +197,23 @@ describe('completion trigger patterns', () => {
     it('matches :attr shorthand', () => {
       expect(bindRegex.test(' :')).toBe(true);
       expect(bindRegex.test(' :href')).toBe(true);
+    });
+  });
+
+  describe('SSR app instance trigger', () => {
+    const ssrRegex = /(?:ssrApp|createSSRApp\s*\(\s*\))\.\s*$/;
+
+    it('matches ssrApp.', () => {
+      expect(ssrRegex.test('ssrApp.')).toBe(true);
+      expect(ssrRegex.test('const x = ssrApp.')).toBe(true);
+    });
+
+    it('matches createSSRApp().', () => {
+      expect(ssrRegex.test('createSSRApp().')).toBe(true);
+    });
+
+    it('does not match plain app.', () => {
+      expect(ssrRegex.test('app.')).toBe(false);
     });
   });
 });

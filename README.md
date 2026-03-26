@@ -1,6 +1,6 @@
 # zQuery for VS Code
 
-Full developer tooling for the [zQuery (zero-query)](https://github.com/tonywied17/zero-query) frontend library — autocomplete, hover documentation, go-to-definition, HTML directive support, syntax highlighting, and **231 code snippets**.
+Full developer tooling for the [zQuery (zero-query)](https://github.com/tonywied17/zero-query) frontend library — autocomplete, hover documentation, go-to-definition, HTML directive support, syntax highlighting, and **244 code snippets**.
 
 ---
 
@@ -13,6 +13,7 @@ Type `$.` or `zQuery.` anywhere in JavaScript or TypeScript to instantly see eve
 - **Namespace completions** — `$.*` / `zQuery.*`, `$.http.*`, `$.storage.*`, `$.session.*`, `$.bus.*`
 - **Collection chain completions** — `$('selector').`, `$.all('selector').`, `$.create('tag').`, `$.classes('name').`, `$.tag('div').`, `$.name('field').`, and `$.children('id').` suggest 90+ chainable methods
 - **Component key completions** — Inside `$.component({})` get suggestions for `state`, `render`, `styles`, `templateUrl`, `styleUrl`, `pages`, `base`, `computed`, `watch`, lifecycle hooks, and more
+- **SSR app completions** — `ssrApp.` / `createSSRApp().` triggers SSR instance methods (`component`, `has`, `renderToString`, `renderPage`, `renderBatch`, `renderShell`)
 - **HTML directive completions** — `@` triggers event directives, `z-` triggers structural directives, `:` triggers attribute binding shorthands
 
 ### Hover Documentation
@@ -21,6 +22,8 @@ Hover over any `$` method call or HTML directive to see rich inline documentatio
 
 - `$`, `$.id`, `$.class`, `$.qs`, `$.qsa`, `$.name`, `$.all`, `$.component`, `$.mount`, `$.http.get`, `$.http.head`, `$.http.all`, `$.http.getConfig`, `$.http.clearInterceptors`, `$.http.raw`, `$.storage.get`, `$.bus.on`, `$.fn`, `$.version`, `$.meta`, `$.onError`, `$.ZQueryError`, `$.ErrorCode`, `$.Signal`, `$.TrustedHTML`, `$.EventBus`, and more
 - **New utilities** — `$.range`, `$.unique`, `$.chunk`, `$.groupBy`, `$.pick`, `$.omit`, `$.getPath`, `$.setPath`, `$.isEmpty`, `$.capitalize`, `$.truncate`, `$.clamp`, `$.memoize`, `$.retry`, `$.timeout`, `$.stripHtml`
+- **Router** — `$.matchRoute` standalone DOM-free route matcher
+- **SSR module** — `createSSRApp`, `renderToString`, `escapeHtml`, `matchRoute` (from `zero-query/ssr`), plus SSRApp instance methods (`renderPage`, `renderBatch`, `renderShell`, `component`, `has`)
 - **Structural directives** — `z-if`, `z-else-if`, `z-else`, `z-for`, `z-show`, `z-cloak`, `z-pre`, `z-skip`
 - **Data binding directives** — `z-bind` / `:attr`, `z-class`, `z-style`, `z-text`, `z-html`, `z-model`, `z-ref`
 - **z-model modifiers** — `z-lazy`, `z-trim`, `z-number`, `z-debounce`, `z-uppercase`, `z-lowercase`
@@ -48,7 +51,7 @@ Injects TextMate grammar into HTML files for:
 
 ### Code Snippets
 
-**231 snippets** covering the entire zQuery API — type `zq-` to browse them all.
+**244 snippets** covering the entire zQuery API — type `zq-` to browse them all.
 
 ---
 
@@ -198,6 +201,7 @@ Injects TextMate grammar into HTML files for:
 | `zq-replace` | Replace the current route (no history entry) |
 | `zq-replace-params` | Replace with `:param` interpolation |
 | `zq-route-add` | Add a route dynamically at runtime |
+| `zq-matchroute` | Match a URL pathname against a routes array (DOM-free) |
 
 ### Store
 
@@ -286,6 +290,19 @@ Injects TextMate grammar into HTML files for:
 | `zq-bus-emit` | Emit a bus event |
 | `zq-bus-once` | One-time bus event subscription |
 | `zq-bus-clear` | Remove all bus listeners |
+
+### SSR (Server-Side Rendering)
+
+| Prefix | Description |
+|--------|-------------|
+| `zq-ssr-import` | Import SSR utilities from `zero-query/ssr` |
+| `zq-ssr-app` | Create an SSR app instance and register a component |
+| `zq-ssr-render` | Render a registered component to an HTML string |
+| `zq-ssr-renderpage` | Render a full HTML page from scratch |
+| `zq-ssr-rendershell` | Inject SSR content into an existing HTML shell template |
+| `zq-ssr-renderbatch` | Render multiple components in parallel |
+| `zq-ssr-component` | Register a component definition with an SSR app |
+| `zq-ssr-express` | Express route handler with SSR rendering |
 
 ### Global & ESM
 

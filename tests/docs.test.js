@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Tests for docs.js  — Data integrity checks
+// Tests for docs.js   Data integrity checks
 // ---------------------------------------------------------------------------
 
 const docs = require('../src/docs');
@@ -37,6 +37,8 @@ describe('docs data integrity', () => {
   checkEntries(docs.componentKeys, 'componentKeys');
   checkEntries(docs.zDirectives, 'zDirectives');
   checkEntries(docs.eventDirectives, 'eventDirectives');
+  checkEntries(docs.ssrExports, 'ssrExports');
+  checkEntries(docs.ssrAppMethods, 'ssrAppMethods');
 
   it('dollarMethods contains core methods', () => {
     const names = docs.dollarMethods.map((e) => e.name);
@@ -48,6 +50,7 @@ describe('docs data integrity', () => {
     expect(names).toContain('reactive');
     expect(names).toContain('signal');
     expect(names).toContain('head');
+    expect(names).toContain('matchRoute');
   });
 
   it('httpMethods contains REST methods', () => {
@@ -132,5 +135,23 @@ describe('docs data integrity', () => {
 
   it('collectionMethods has significant number of entries', () => {
     expect(docs.collectionMethods.length).toBeGreaterThan(50);
+  });
+
+  it('ssrExports contains SSR module functions', () => {
+    const names = docs.ssrExports.map((e) => e.name);
+    expect(names).toContain('createSSRApp');
+    expect(names).toContain('renderToString');
+    expect(names).toContain('escapeHtml');
+    expect(names).toContain('matchRoute');
+  });
+
+  it('ssrAppMethods contains SSRApp instance methods', () => {
+    const names = docs.ssrAppMethods.map((e) => e.name);
+    expect(names).toContain('component');
+    expect(names).toContain('has');
+    expect(names).toContain('renderToString');
+    expect(names).toContain('renderPage');
+    expect(names).toContain('renderBatch');
+    expect(names).toContain('renderShell');
   });
 });

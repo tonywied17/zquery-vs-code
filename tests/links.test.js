@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Tests for links.js  — Document Link provider
+// Tests for links.js   Document Link provider
 // ---------------------------------------------------------------------------
 
 const vscode = require('../tests/__mocks__/vscode');
