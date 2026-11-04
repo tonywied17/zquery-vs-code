@@ -4,6 +4,9 @@ Full developer tooling for the [zQuery (zero-query)](https://github.com/tonywied
 
 ---
 
+> [!IMPORTANT]
+> **This extension is in maintenance mode as of 2026-11-04**, with [zero-query](https://github.com/molexxxx/zero-query), the library it supports: fixes only, no new features. zero-query's successor is [zerolith](https://zerolith.dev/), whose command line writes an agent skill and whose docs site carries its reference; feature requests belong there.
+
 ## Features
 
 ### Autocomplete
